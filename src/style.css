@@ -1,0 +1,493 @@
+:root {
+  --navy: #335cff;
+  --paper: #fdfdf8;
+  --yellow: #f4e7a8;
+  --bg: var(--paper);
+  --grid: var(--navy);
+  --grid-opacity: .18;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  font-family: 'Space Mono', monospace;
+  color: var(--navy);
+  background: var(--bg);
+}
+
+/* grid: change --size for spacing, the 3s for speed */
+.grid {
+  --size: 100px;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grid-opacity);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--size) var(--size);
+  animation: drift 3s linear infinite;
+}
+
+@keyframes drift {
+  to {
+    background-position: calc(-1 * var(--size)) var(--size);
+  }
+}
+
+#root {
+  width: min(560px, 100%);
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.window {
+  position: relative;
+  background: var(--paper);
+  box-shadow: 8px 8px 0 var(--navy);
+}
+
+header,
+nav {
+  background: var(--navy);
+  color: var(--paper);
+  padding: 12px 20px;
+}
+
+header {
+  letter-spacing: .35em;
+}
+
+header a {
+  text-decoration: none;
+}
+
+section {
+  padding: 20px;
+  min-height: 220px;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  letter-spacing: .3em;
+  font-size: 1.1rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--yellow);
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current] {
+  text-decoration: underline;
+}
+
+footer {
+  padding: 8px 20px;
+  font-size: .75rem;
+}
+
+.spinner {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font: 700 60vmin serif;
+  opacity: .08;
+  animation: spin 24s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.page {
+  animation: enter .35s ease-out;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+body {
+  transition: background-color .35s ease, color .35s ease;
+}
+
+.window {
+  transition: background-color .35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+
+  body,
+  .window {
+    transition: none;
+  }
+}
+
+@keyframes wipe {
+  from {
+    visibility: visible;
+    background-size: 24px 24px;
+    opacity: 1;
+  }
+
+  to {
+    visibility: visible;
+    background-size: 40px 40px;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .spinner,
+  .wipe,
+  .grid {
+    animation: none;
+  }
+}
+
+.login {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 5;
+  max-width: 280px;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  color: var(--paper);
+  background: var(--navy);
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 100%, 0 100%);
+}
+
+.badge p {
+  margin: 0 0 6px;
+}
+
+.badge img {
+  width: 56px;
+  height: 56px;
+}
+
+.login form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px;
+  background: var(--paper);
+}
+
+.login form p {
+  width: 100%;
+  margin: 0;
+}
+
+.login input {
+  width: 100%;
+}
+
+.login button,
+.login input {
+  font: inherit;
+  color: var(--navy);
+  background: var(--paper);
+  padding: 4px 8px;
+}
+
+.login img {
+  display: block;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.login form img {
+  width: 40px;
+  height: 40px;
+}
+
+.login button[aria-pressed="true"] {
+  background: var(--navy);
+}
+
+@media (max-width: 900px) {
+
+  body {
+    align-content: center;
+  }
+}
+
+.controls {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+}
+
+.controls button {
+  font: inherit;
+  cursor: pointer;
+  color: var(--paper);
+  background: transparent;
+  padding: 4px 10px;
+}
+
+[data-mode="dark"] .login form button [data-mode="dark"] .login input {
+  color: var(--paper);
+  color: var(--navy);
+}
+
+[data-mode="dark"] .login form button [data-mode="dark"] .login input {
+  color: var(--paper);
+  color: var(--navy);
+}
+
+[data-mode="dark"] .badge>div>button {
+  color: var(--paper);
+}
+
+[data-mode="dark"] .window,
+[data-mode="dark"] .login form,
+[data-mode="dark"] .login input,
+[data-mode="dark"] .login button {
+  color: var(--navy);
+  background: var(--paper);
+}
+
+[data-mode="dark"] .window {
+  border-color: var(--paper);
+}
+
+[data-mode="dark"] .login button[aria-pressed="true"] {
+  color: var(--navy);
+  background: var(--paper);
+}
+
+.window section,
+.window footer {
+  background: var(--paper);
+  color: var(--navy);
+}
+
+#root .login .badge button {
+  color: var(--navy);
+  background: var(--paper);
+  border: 1px solid var(--navy);
+}
+
+.dither {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  image-rendering: pixelated;
+  opacity: var(--dither-opacity, .4);
+}
+
+.dither-probe {
+  position: fixed;
+  visibility: hidden;
+  color: var(--grid);
+}
+
+.logo {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.logo img {
+  display: block;
+  height: 56px;
+  width: auto;
+}
+
+/* menu hover: flash + scanline */
+nav a {
+  position: relative;
+  overflow: hidden;
+  padding: 2px 6px;
+  margin: -2px -6px;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+}
+
+nav a:hover {
+  animation: flash .25s steps(1);
+}
+
+nav a:hover::after {
+  animation: scan .3s linear;
+}
+
+@keyframes flash {
+  0% {
+    background: var(--paper);
+    color: var(--navy);
+  }
+
+  35% {
+    background: transparent;
+    color: var(--paper);
+  }
+
+  65% {
+    background: var(--paper);
+    color: var(--navy);
+  }
+
+  100% {
+    background: transparent;
+    color: var(--paper);
+  }
+}
+
+@keyframes scan {
+  from {
+    top: 0;
+    opacity: 1;
+  }
+
+  to {
+    top: calc(100% - 2px);
+    opacity: 1;
+  }
+}
+
+/* top bar: desktop keeps the fixed positions */
+.topbar {
+  display: contents;
+}
+
+/* top bar: mobile, one row */
+@media (max-width: 900px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .topbar .login {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 0;
+    justify-self: start;
+  }
+
+  .topbar .logo {
+    position: static;
+    transform: none;
+    display: block;
+    margin: 0;
+    justify-self: center;
+  }
+
+  .topbar .logo img {
+    height: 44px;
+  }
+
+  .topbar .controls {
+    position: static;
+    margin: 0;
+    justify-self: end;
+    width: auto;
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .login .badge {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px 12px;
+    font-size: .7rem;
+  }
+
+  .login .badge img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .login .badge p {
+    margin: 0;
+  }
+
+  .login form {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 260px;
+    max-width: 90vw;
+  }
+
+  .controls .swatches {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  nav a:hover,
+  nav a:hover::after {
+    animation: none;
+  }
+}
